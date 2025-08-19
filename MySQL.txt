@@ -1,0 +1,107 @@
+-- Create the database
+CREATE DATABASE hospital;
+
+-- Use the created database
+USE hospital;
+
+-- Create the doctors table
+CREATE TABLE doctors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    specialization VARCHAR(100) NOT NULL
+);
+
+
+-- Create the patients table
+CREATE TABLE patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT NOT NULL,
+    gender ENUM('Male', 'Female', 'Other') NOT NULL
+);
+
+-- Create the rooms table
+CREATE TABLE rooms (
+    room_number INT PRIMARY KEY,
+    status ENUM('Available', 'Occupied') NOT NULL
+);
+
+CREATE TABLE room_bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT NOT NULL,
+    room_number INT NOT NULL,
+    booking_date DATE NOT NULL,
+    FOREIGN KEY (room_number) REFERENCES Rooms(room_number),
+    FOREIGN KEY (patient_id) REFERENCES Patients(PatientID)
+);
+CREATE TABLE room_bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT NOT NULL,
+    room_number INT NOT NULL,
+    booking_date DATE NOT NULL,
+    FOREIGN KEY (room_number) REFERENCES Rooms(room_number),
+    FOREIGN KEY (patient_id) REFERENCES Patients(id)
+);
+
+
+-- Create the appointments table
+CREATE TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT,
+    doctor_id INT,
+    appointment_date DATE,
+    FOREIGN KEY (patient_id) REFERENCES patients(id),
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id)
+);
+
+-- Create the equipment table
+CREATE TABLE equipment (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(100) NOT NULL,
+    status ENUM('Available', 'Unavailable') NOT NULL DEFAULT 'Available'
+);
+
+-- Create the feedback table
+CREATE TABLE feedback (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT NOT NULL,
+    comments VARCHAR(255) NOT NULL,
+    rating INT CHECK (rating BETWEEN 1 AND 5),
+    FOREIGN KEY (patient_id) REFERENCES patients(id)
+);
+
+-- Insert sample data into doctors
+INSERT INTO doctors (name, specialization) VALUES
+('Dr. John Smith', 'Cardiology'),
+('Dr. Jane Doe', 'Neurology'),
+('Dr. Emily Johnson', 'Pediatrics');
+
+-- Insert sample data into patients
+INSERT INTO patients (name, age, gender) VALUES
+('Alice Brown', 30, 'Female'),
+('Bob White', 45, 'Male'),
+('Charlie Green', 22, 'Other');
+
+-- Insert sample data into rooms
+INSERT INTO rooms (room_number, status) VALUES
+(101, 'Available'),
+(102, 'Available'),
+(103, 'Occupied');
+
+
+-- Insert sample data into equipment
+
+INSERT INTO equipment (name, type, status) VALUES
+('ECG Machine', 'Diagnostic', 'Available'),
+('X-Ray Machine', 'Imaging', 'Available'),
+('Ventilator', 'Life Support', 'Unavailable'),
+('Defibrillator', 'Emergency', 'Available'),
+('Ultrasound Scanner', 'Imaging', 'Available'),
+('Syringe Pump', 'Infusion', 'Unavailable');
+
+-- Insert sample data into feedback
+INSERT INTO feedback (patient_id, feedback_text) VALUES
+(1, 'Great service and friendly staff!'),
+(2, 'The waiting time was too long.'),
+(3, 'I appreciate the attention given by the doctor.');
